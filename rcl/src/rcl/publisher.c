@@ -369,6 +369,19 @@ rcl_publish_loaned_message(
 }
 
 rcl_ret_t
+rcl_publish_region_loan(const rcl_publisher_t * publisher, void ** message)
+{
+  if (!rcl_publisher_is_valid(publisher)) {
+    return RCL_RET_PUBLISHER_INVALID;
+  }
+  RCL_CHECK_ARGUMENT_FOR_NULL(message, RCL_RET_INVALID_ARGUMENT);
+  RCL_CHECK_ARGUMENT_FOR_NULL(*message, RCL_RET_INVALID_ARGUMENT);
+  TRACETOOLS_TRACEPOINT(rcl_publish, (const void *)publisher, (const void *)*message);
+  return rcl_convert_rmw_ret_to_rcl_ret(
+    rmw_publish_region_loan(publisher->impl->rmw_handle, message));
+}
+
+rcl_ret_t
 rcl_publisher_assert_liveliness(const rcl_publisher_t * publisher)
 {
   if (!rcl_publisher_is_valid(publisher)) {

@@ -455,6 +455,12 @@ rcl_publish_loaned_message(
   void * ros_message,
   rmw_publisher_allocation_t * allocation);
 
+/// Publish a region loan; *message becomes NULL if consumed, including on failure.
+RCL_PUBLIC
+RCL_WARN_UNUSED
+rcl_ret_t
+rcl_publish_region_loan(const rcl_publisher_t * publisher, void ** message);
+
 /// Manually assert that this Publisher is alive (for RMW_QOS_POLICY_LIVELINESS_MANUAL_BY_TOPIC)
 /**
  * If the rmw Liveliness policy is set to RMW_QOS_POLICY_LIVELINESS_MANUAL_BY_TOPIC, the creator of
